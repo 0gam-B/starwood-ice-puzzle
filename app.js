@@ -1,10 +1,10 @@
 const TEXT = {
   ko: { title: '이거 깰 수 있어?', start: '펭귄을 밀어서 별에 딱 세워 줘!', friend: n => `친구는 ${n}번 만에 깼대!`, miss: '앗, 별을 지나쳤어!', bump: '꽁! 막혔어.', slide: '주르륵…', long: '여기서 어떻게 풀지?', moves: n => `${n}번 밀었어`, undo: '되돌리기', again: '처음부터', mute: '소리',
     warm: '몸풀기 통과!', warmNote: '이제 진짜 문제야.\n별이 바로 코앞이야. 쉬워 보이지?', next: '진짜 문제 풀기', win: n => `${n}번 만에 탈출!`, best: n => `가장 짧은 길은 ${n}번이야.\n더 빨리 갈 수 있을까?`, perfect: '제일 짧은 길을 찾았어!\n너 천재야?', beat: n => `친구 기록 ${n}번을 이겼어!`,
-    send: '친구한테 보내기', replay: '한 번 더', copied: '주소를 복사했어! 카톡에 붙여 넣어 줘', more: '이런저런 퍼즐이 70층까지 있는 등불탑,\n별숲의 약속에서 올라가 볼래?', store: '구글 플레이에서 보기', share: n => `나 ${n}번 만에 깼어. 너는?`, board: '얼음판. 방향키로 펭귄을 밀어요.' },
+    send: '친구한테 보내기', replay: '한 번 더', copied: '주소를 복사했어! 카톡에 붙여 넣어 줘', more: '이런저런 퍼즐이 70층까지 있는 등불탑,\n별숲의 약속에서 올라가 볼래?', store: '구글 플레이에서 보기', twin: '이것도 해 볼래? 찰싹 짝꿍', share: n => `나 ${n}번 만에 깼어. 너는?`, board: '얼음판. 방향키로 펭귄을 밀어요.' },
   en: { title: 'Can you solve this?', start: 'Slide the penguin to stop on the star!', friend: n => `Your friend did it in ${n}!`, miss: 'Oops, slid right past it!', bump: 'Bonk! Blocked.', slide: 'Wheee…', long: 'So… how do you solve this?', moves: n => `${n} ${n === 1 ? 'slide' : 'slides'}`, undo: 'Undo', again: 'Restart', mute: 'Sound',
     warm: 'Warm-up done!', warmNote: 'Now the real one.\nThe star is right there. Looks easy, huh?', next: 'Try the real one', win: n => `Out in ${n} slides!`, best: n => `The shortest way is ${n}.\nCan you do better?`, perfect: 'That is the shortest way!\nAre you a genius?', beat: n => `You beat your friend's ${n}!`,
-    send: 'Send to a friend', replay: 'One more time', copied: 'Link copied! Paste it to a friend', more: 'Climb a 70-floor tower of puzzles\nin Starwood Promise', store: 'See it on Google Play', share: n => `I did it in ${n}. Can you?`, board: 'Ice board. Slide the penguin with the arrow keys.' },
+    send: 'Send to a friend', replay: 'One more time', copied: 'Link copied! Paste it to a friend', more: 'Climb a 70-floor tower of puzzles\nin Starwood Promise', store: 'See it on Google Play', twin: 'Try Slap Twins too', share: n => `I did it in ${n}. Can you?`, board: 'Ice board. Slide the penguin with the arrow keys.' },
 };
 const query = new URLSearchParams(location.search), wanted = /\/en\/(index\.html)?$/.test(location.pathname) ? 'en' : query.get('lang') || navigator.language || 'ko';
 const lang = wanted.toLowerCase().startsWith('ko') ? 'ko' : 'en', T = TEXT[lang];
@@ -73,7 +73,8 @@ function win(now) {
       const more = document.createElement('p'), store = document.createElement('a');
       more.textContent = T.more; store.className = 'button'; store.textContent = T.store; store.rel = 'noopener'; store.target = '_blank';
       store.href = `https://play.google.com/store/apps/details?id=dev.starwood.promise&hl=${lang}&referrer=${encodeURIComponent('utm_source=icepuzzle&utm_medium=web')}`;
-      acts.append(act('main', T.send, b => send(count, b)), act('', T.replay, () => open(1)), more, store);
+      const twin = document.createElement('a'); twin.className = 'also'; twin.textContent = T.twin; twin.href = `https://0gam-b.github.io/starwood-twin-cards/${lang === 'ko' ? '' : 'en/'}`; twin.rel = 'noopener'; twin.target = '_blank';
+      acts.append(act('main', T.send, b => send(count, b)), act('', T.replay, () => open(1)), more, store, twin);
     }
     done.hidden = false; done.querySelector('h2').focus({ preventScroll: true });
   }, calm ? 100 : 1100);
