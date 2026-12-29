@@ -6,7 +6,7 @@ const TEXT = {
     warm: 'Warm-up done!', warmNote: 'Now the real one.\nThe star is right there. Looks easy, huh?', next: 'Try the real one', win: n => `Out in ${n} slides!`, best: n => `The shortest way is ${n}.\nCan you do better?`, perfect: 'That is the shortest way!\nAre you a genius?', beat: n => `You beat your friend's ${n}!`,
     send: 'Send to a friend', replay: 'One more time', copied: 'Link copied! Paste it to a friend', more: 'Climb a 70-floor tower of puzzles\nin Starwood Promise', store: 'See it on Google Play', share: n => `I did it in ${n}. Can you?`, board: 'Ice board. Slide the penguin with the arrow keys.' },
 };
-const query = new URLSearchParams(location.search), wanted = query.get('lang') || navigator.language || 'ko';
+const query = new URLSearchParams(location.search), wanted = /\/en\/(index\.html)?$/.test(location.pathname) ? 'en' : query.get('lang') || navigator.language || 'ko';
 const lang = wanted.toLowerCase().startsWith('ko') ? 'ko' : 'en', T = TEXT[lang];
 const friend = /^\d{1,3}$/.test(query.get('n') || '') && +query.get('n') >= 10 ? +query.get('n') : 0;
 const STAGES = [
@@ -79,7 +79,7 @@ function win(now) {
   }, calm ? 100 : 1100);
 }
 async function send(count, button) {
-  const link = new URL(location.pathname, location.origin); link.searchParams.set('n', Math.min(count, 999)); if (lang !== 'ko') link.searchParams.set('lang', lang);
+  const link = new URL(lang === 'ko' ? './' : 'en/', new URL('./', document.baseURI)); link.searchParams.set('n', Math.min(count, 999));
   const text = T.share(count);
   if (navigator.share) { try { await navigator.share({ title: T.title, text, url: link.href }); return; } catch (error) { if (error.name === 'AbortError') return; } }
   const line = `${text}\n${link.href}`; let ok = false;
