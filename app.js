@@ -21,13 +21,16 @@ let stage, level = 0, at, moves, trail, busy = false, queued = null, over = fals
 document.documentElement.lang = lang; document.title = T.title;
 for (const dir in STEP) new Image().src = `img/penguin-${dir}.png`;
 
-let audio;
-const NOTES = { slide: [[520, 0, .12, .05], [390, .06, .14, .04]], bump: [[190, 0, .1, .09]], miss: [[440, 0, .1, .06], [330, .1, .16, .06]], win: [[523, 0, .16, .08], [659, .11, .16, .08], [784, .22, .16, .08], [1047, .33, .4, .08]] };
+let audio, bank;
+// Real recordings, all CC0 (SOUNDS.txt): where each one starts and how long it is. A tick at .05 s shows how far decoding moved them.
+const SOUNDS = {slide:[[0.1,0.5]],bump:[[0.68,0.33]],miss:[[1.09,0.5]],win:[[1.67,1.53]]}, turn = {};
+const file = fetch(new URL('sounds.mp3', import.meta.url)).then(answer => answer.arrayBuffer()).catch(() => null);
 function play(name) {
   if (quiet) return;
   try {
     audio ||= new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume();
-    for (const [pitch, wait, long, loud] of NOTES[name]) { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + wait; o.type = 'triangle'; o.frequency.value = pitch; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(loud, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + long); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + long + .02); }
+    bank ||= file.then(data => audio.decodeAudioData(data)).then(buffer => { const data = buffer.getChannelData(0); let i = 0; while (i < buffer.sampleRate * .095 && Math.abs(data[i]) < .2) i++; return { buffer, shift: i / buffer.sampleRate - .05 }; });
+    bank.then(({ buffer, shift }) => { const takes = SOUNDS[name], [from, long] = takes[turn[name] = ((turn[name] ?? -1) + 1) % takes.length], source = audio.createBufferSource(); source.buffer = buffer; source.connect(audio.destination); source.start(0, Math.max(0, from + shift), long); }).catch(() => {});
   } catch {}
 }
 const say = text => { $('say').textContent = text; };
