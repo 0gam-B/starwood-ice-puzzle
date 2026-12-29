@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이거 깰 수 있어? 펭귄 얼음길</title>
+<meta name="description" content="별이 바로 코앞인데 자꾸 미끄러져요. 펭귄을 별까지 보내 주세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0gam-b.github.io/starwood-ice-puzzle/">
+<meta property="og:title" content="이거 깰 수 있어?">
+<meta property="og:description" content="별이 바로 코앞인데 자꾸 미끄러져요 🐧">
+<meta property="og:image" content="https://0gam-b.github.io/starwood-ice-puzzle/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#35385f">
+<link rel="icon" href="img/star.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header><h1 id="title"></h1><p id="say" role="status"></p></header>
+  <div id="board" tabindex="0" role="application"><div id="cells" aria-hidden="true"></div><div id="hero" aria-hidden="true"><img alt="" draggable="false"></div></div>
+  <div id="bar"><span id="count"></span><button type="button" id="undo"></button><button type="button" id="again"></button><button type="button" id="mute" aria-pressed="false"></button></div>
+  <section id="done" hidden><div id="card"><img src="img/star.svg" alt=""><h2 tabindex="-1"></h2><p id="note"></p><div id="acts"></div></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
